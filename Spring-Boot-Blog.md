@@ -1,0 +1,95 @@
+# Spring Boot Blog   
+
+In client situations, each region will have its own data store, and changes will be replicated from one store to another
+at near realtime. 
+
+For this workshop, we will have the following scenairo
+
+* We use H2 database for persisting the blog entries.
+* We have 2 instances running in 2 regions - the `central` and `west`. 
+* The H2 instance is file based and is created in `(<project>/../h2)` folder (with first run).
+* All services instances, running locally, will share the same db instance. 
+* The CRUD Service contains sql scripts for schema and test data, which will be auto-created (with first run).
+* To access H2, in the browser, open `H2 Console` by going to "http://localhost:8080/h2"
+
+
+## 1. Blog CRUD Service
+This service exposes end point to create, retrieve, and delete a blog entry.
+This is a Spring Boot application, that uses JPA, and H2.
+
+### Profiles
+
+* The 'default' profile settings are used when running the application locally, standalone. 
+* The application uses settings from 'cloud' profile, when running on Cloud Foundry. 
+* The 'test' profile is used for testing only. 
+
+### Running Locally
+
+#### Build the project
+
+``` $ gradle clean build ```
+
+
+#### Run it 
+
+1. Run a service instance in `central` region. 
+
+    ``` $ gradle bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central" ``` 
+
+2. Run second instance in `west` region
+
+    ``` $ gradle bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west " ``` 
+
+#### Test the `central` instance
+
+We will use [httpie](www.http.org) for testing. Please download and install on your machine.
+
+* Make call to the `central` instance
+    ```
+    ○ → http ":8080/"
+    HTTP/1.1 200
+    Content-Length: 73
+    Content-Type: text/plain;charset=UTF-8
+    Date: Mon, 16 Sep 2019 17:43:38 GMT
+    
+    <h3> blog service - 'blog-crud-service' is running  region - central</h3>
+    ```
+
+0. Get all blogs from `central` instance
+
+    ```
+    ○ → http ":8080/blogs"
+    HTTP/1.1 200
+    Content-Type: application/json;charset=UTF-8
+    Date: Mon, 16 Sep 2019 18:22:17 GMT
+    Transfer-Encoding: chunked
+    
+    [
+    {
+        "content": "Lorem ......",
+        "id": 1,
+        "title": "lorem"
+    },
+    ..............]
+    ```
+
+### Test the `west` instance
+
+* Make call to the `west` instance
+    ```
+    ○ → curl localhost:8090/
+    <h3> blog service - 'blog-crud-service' is running  region - west</h3>
+    ```
+
+* Get all blogs from `west` instance
+
+    ``` 
+    ○ → curl localhost:8090/blogs
+    [{"id":1,"title":"lorem","content":"Lorem ...."},
+    ..............]
+    ```
+
+## 2. Blog CRUD Service
+This service exposes end point to create, retrieve, and delete a blog entry.
+This is a Spring Boot application, that uses JPA, and H2.
+
