@@ -27,18 +27,31 @@ This is a Spring Boot application, that uses JPA, and H2.
 
 #### Build the project
 
-``` $ gradle clean build ```
+``` 
+	$ cd ~/workspace/blog			# this is the project location
+	$ cd crud-service
+	$ gradle clean build 
+```
 
 
 #### Run it 
 
 1. Run a service instance in `central` region. 
 
-    ``` $ gradle bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central" ``` 
+	Start a new terminal window
+
+    ``` 
+    $ cd crud-service
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central" 
+    ``` 
 
 2. Run second instance in `west` region
 
-    ``` $ gradle bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west " ``` 
+	Start another terminal window and run 2nd instance.
+
+   ``` 
+	$ cd crud-service
+   $ gradle bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west " 	``` 
 
 #### Test the `central` instance
 
@@ -89,7 +102,24 @@ We will use [httpie](www.http.org) for testing. Please download and install on y
     ..............]
     ```
 
-## 2. Blog CRUD Service
-This service exposes end point to create, retrieve, and delete a blog entry.
-This is a Spring Boot application, that uses JPA, and H2.
+## 2. Blog Reader
+
+The Blog Reader service makes REST calls to the CRUD Service and to retireve blog entries.
+
+
+### Run It
+
+* Start a new terminal window and run 2nd instance.
+	
+	``` 
+	$ cd ~/workspace/blog			# this is the project location
+	$ cd blog-reader
+	   
+	$ gradle clean build				# build the service
+	   
+	$ gradle bootRun -PjvmArgs="\
+		-Dblog.primary.endpoint=http://localhost:8080 \
+		-Dblog.secondary.endpoint=http://localhost:8090 " 
+	
+	```
 
