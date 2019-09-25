@@ -1,0 +1,32 @@
+#JMeter
+
+##Installation
+
+https://jmeter.apache.org/
+
+### MAC OS
+
+`brew install jmeter`
+
+### Windows OS
+
+Download Apache JMeter Binary from below link
+
+https://jmeter.apache.org/download_jmeter.cgi
+
+
+
+## Import JMeter blog-test 
+
+Download sample JMeter script for Blog application from below link.
+
+https://github.com/s1p19-cts/blog/tree/master/blogreader/src/main/resources
+
+1. Open JMeter
+2. Menu: File -> Open -> Select BlogTest.jmx and click open
+3. Menu: Run -> Start to commence sample load test
+
+
+  
+
+

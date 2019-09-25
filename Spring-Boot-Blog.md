@@ -1,9 +1,10 @@
 # Spring Boot Blog   
 
+`git clone `
 In client situations, each region will have its own data store, and changes will be replicated from one store to another
-at near realtime. 
+at near real-time. 
 
-For this workshop, we will have the following scenairo
+For this workshop, we will have the following scenario
 
 * We use H2 database for persisting the blog entries.
 * We have 2 instances running in 2 regions - the `central` and `west`. 
