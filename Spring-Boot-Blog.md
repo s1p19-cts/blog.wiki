@@ -26,30 +26,31 @@ This is a Spring Boot application, that uses JPA, and H2.
 #### Build the project
 
 ```
-	$ cd ~/workspace/blog			# this is the project location
+   $ cd ~/<workspace>            # this is the project location
    $ git clone https://github.com/s1p19-cts/blog.git
-	$ cd crud-service
-	$ gradle clean build
+   $ cd blog/crud-service
+   $ ./gradlew clean build
 ```
 
 #### Run it
 
 1. Run a service instance in `central` region.
 
-	Start a new terminal window
+    Start a new terminal window
 
     ```
-    $ cd crud-service
-    $ gradle bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
+  $ cd ~/<workspace>/blog/crud-service
+  $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
     ```
 
 2. Run second instance in `west` region
 
-	Start another terminal window and run 2nd instance.
+    Start another terminal window and run 2nd instance.
 
    ```
-	$ cd crud-service
-   $ gradle bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west " 	```
+    $ cd ~/<workspace>/blog/crud-service
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west "     
+  ```
 
 #### Test the `central` instance
 
@@ -109,14 +110,14 @@ The Blog Reader service makes REST calls to the CRUD Service and to retireve blo
 
 * Start a new terminal window and run 2nd instance.
 
-	```
-	$ cd ~/workspace/blog			# this is the project location
-	$ cd blog-reader
+    ```
+    $ cd ~/<workspace>            # this is the project location
+    $ cd blog/blogreader
 
-	$ gradle clean build				# build the service
+    $ ./gradlew clean build                # build the service
 
-	$ gradle bootRun -PjvmArgs="\
-		-Dblog.primary.endpoint=http://localhost:8080 \
-		-Dblog.secondary.endpoint=http://localhost:8090 "
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
+        -Dblog.primary.endpoint=http://localhost:8080 \
+        -Dblog.secondary.endpoint=http://localhost:8090 "
 
-	```
+    ```

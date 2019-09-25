@@ -11,11 +11,12 @@ We will create a simple blog. The blog has 2 services
 #### Pre-requisites
 Please make sure, following pre-requisites are installed on your laptop / workstation.
 
-* JDK 1.8+
-* IntelliJ / Eclipse IDE
-* Docker
 * Apache JMeter
 * CF CLI
-* Git Bash (Windows OS) / Git client
+* Docker
+* Git cli [for Windows you can consider Git Bash]
+* Gradle
+* IntelliJ / Eclipse IDE
+* JDK 1.8+
 
 To get started, please see [Spring Boot Blog](Spring-Boot-Blog.md) page.
