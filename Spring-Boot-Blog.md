@@ -39,18 +39,18 @@ This is a Spring Boot application, that uses JPA, and H2.
     Start a new terminal window
 
     ```
-  $ cd ~/<workspace>/blog/crud-service
-  $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
+    $ cd ~/<workspace>/blog/crud-service
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
     ```
 
 2. Run second instance in `west` region
 
     Start another terminal window and run 2nd instance.
 
-   ```
+    ```
     $ cd ~/<workspace>/blog/crud-service
     $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west "     
-  ```
+    ```
 
 #### Test the `central` instance
 
