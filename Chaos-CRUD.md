@@ -1,4 +1,4 @@
-#Chaos CRUD
+# Chaos CRUD
 
 Let's inject new flavors of chas like
 
@@ -7,7 +7,7 @@ Let's inject new flavors of chas like
 * Exceptions
 
 
-##Inject Chaos Monkey for SpringBoot into CRUD service
+## Inject Chaos Monkey for SpringBoot into CRUD service
 
 Reference: https://codecentric.github.io/chaos-monkey-spring-boot/
 
@@ -16,14 +16,14 @@ Add the following dependency in `build.gradle`
 compile group: 'de.codecentric', name: 'chaos-monkey-spring-boot', version: '2.1.0'
 ```
 
-##Build and deploy
+## Build and deploy
 
 ```$xslt
 ./gradlew clean build
 java -jar ./build/libs/blog-crud-service-0.0.1-SNAPSHOT.jar --spring.profiles.active=default,chaos-monkey -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
 ```
 
-##Let's inject chaos
+## Let's inject chaos
 
 Let's check if Chaos Monkey for SpringBoot is enabled
 
