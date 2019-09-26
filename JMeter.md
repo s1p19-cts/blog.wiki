@@ -2,7 +2,9 @@
 
 ## Installation
 
-https://jmeter.apache.org/
+Please download and install JMeter from below link
+
+    `https://jmeter.apache.org/`
 
 ### MAC OS
 
