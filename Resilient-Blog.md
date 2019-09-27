@@ -115,4 +115,4 @@ The `resilient-blogreader` has the above Neflix Hystrix functionality implemente
 
 ### Next steps
 
-[Regression testing with JMeter] (https://github.com/s1p19-cts/blog/wiki/JMeter).
+* [Regression testing with JMeter](https://github.com/s1p19-cts/blog/wiki/JMeter).
