@@ -1,4 +1,4 @@
-In the `resilient-blogreader` we show how to implement a high availability using the Circuit Breaker pattern. We do that by implementing the Netflix Hystrix.
+In this step  we show how add resiliency and  implement high availability using the Circuit Breaker pattern. We do that by implementing the Netflix Hystrix.
 
 
 Open the `blogreader` project in your favorite IDE (IntelliJ, Visual Studio Code, Eclipse etc.)
