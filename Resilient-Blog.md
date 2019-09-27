@@ -1,1 +1,118 @@
 In the `resilient-blogreader` we show how to implement a high availability using the Circuit Breaker pattern. We do that by implementing the Netflix Hystrix.
+
+
+Open the `blogreader` project in your favorite IDE (IntelliJ, Visual Studio Code, Eclipse etc.)
+
+
+
+### Add Hystrix Dependency
+Edit the `build.gradle` file and add the following dependencies
+
+```
+implementation 'io.pivotal.spring.cloud:spring-cloud-services-starter-circuit-breaker'
+implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix'
+implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-dashboard'
+
+```
+
+### Enable Hystrix
+
+1. Edit the `src/main/java/com/cts/reader/blogreader/BlogreaderApplication.java`, and add the annotations as below.
+
+   ```
+   @SpringBootApplication
+   @EnableCircuitBreaker
+   @EnableHystrixDashboard
+   public class BlogreaderApplication {
+       ...
+   }
+   ```
+
+2. Edit the `src/main/java/com/cts/reader/blogreader/service/BlogreaderService.java`, and add hystrix command as follows.
+
+   ```
+   @HystrixCommand(fallbackMethod = "defaultGreeting")
+   public String getGreeting(String username) {
+      ...
+   }
+
+   @HystrixCommand(fallbackMethod = "getBlogsFromSecondary")
+   public Iterable getBlogs() {
+      return getBlogsFromEndpoint(configs.getPrimaryEndpoint());
+   }
+
+   @HystrixCommand(fallbackMethod = "defaultNotAvailable")
+   public Iterable getBlogsFromSecondary() {
+      return getBlogsFromEndpoint(configs.getSecondaryEndpoint());
+   }
+
+   @HystrixCommand(fallbackMethod = "getBlogSecondaryById")
+   public Map getBlogById(String id) {
+      return getBlogFromEndpointById(configs.getPrimaryEndpoint(), id);
+   }
+
+   @HystrixCommand(fallbackMethod = "defaultNotFound")
+   public Map getBlogSecondaryById(String id) {
+      return getBlogFromEndpointById(configs.getSecondaryEndpoint(), id);
+   }
+   ```
+
+3. Add the fallback methods
+
+   ```
+   // return a default message
+   private Iterable defaultNotAvailable() {
+      return IterableUtils.getIterableFromIterator(defaultNotFound().entrySet().iterator());
+   }
+
+   // return a default message
+   private Map defaultNotFound() {
+      return defaultNotFound("No server available to get blog(s)!");
+   }
+
+   ```
+
+After adding resiliency to the Blog Reader service, the service will makes REST calls to the CRUD Service instances based on their availability and retrieves blog entries. If all CRUD service instances are not responding, then the service will default to the fallback methods and return default message.
+
+### Run It
+
+* Start a new terminal window and run the Circuit Breaker enabled blogreader.
+
+    ```
+    $ cd ~/<workspace>            # this is the project location
+    $ cd blog/blogreader
+
+    $ ./gradlew clean build                # build the service
+
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
+        -Dblog.primary.endpoint=http://localhost:8080 \
+        -Dblog.secondary.endpoint=http://localhost:8090 "
+
+    ```
+
+
+### TL;DR
+
+If you wish not to do the changes and you can skip forward to the `resilient-blogreader`.
+
+The `resilient-blogreader` has the above Neflix Hystrix functionality implemented.
+
+
+* Start a new terminal window and run resilient blogreader instance.
+
+    ```
+    $ cd ~/<workspace>            # this is the project location
+    $ cd blog/resilient-blogreader
+
+    $ ./gradlew clean build                # build the service
+
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
+        -Dblog.primary.endpoint=http://localhost:8080 \
+        -Dblog.secondary.endpoint=http://localhost:8090 "
+
+    ```
+
+
+### Next steps
+
+[Regression testing with JMeter] (https://github.com/s1p19-cts/blog/wiki/JMeter).

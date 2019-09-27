@@ -19,4 +19,4 @@ Please make sure, following pre-requisites are installed on your laptop / workst
 * IntelliJ / Eclipse IDE
 * JDK 1.8+
 
-To get started, please see [Spring Boot Blog](Spring-Boot-Blog.md) page.
+To get started, please see [Spring Boot Blog](https://github.com/s1p19-cts/blog/wiki/Spring-Boot-Blog) page.

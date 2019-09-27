@@ -103,7 +103,7 @@ We will use [httpie](www.http.org) for testing. Please download and install on y
 
 ## 2. Blog Reader
 
-The Blog Reader service makes REST calls to the CRUD Service and to retireve blog entries.
+The Blog Reader service makes REST calls to the CRUD Service and to retrieve blog entries.
 
 
 ### Run It
