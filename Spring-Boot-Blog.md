@@ -121,3 +121,6 @@ The Blog Reader service makes REST calls to the CRUD Service and to retrieve blo
         -Dblog.secondary.endpoint=http://localhost:8090 "
 
     ```
+#### Next Steps
+
+[Add Resiliency To Blogreader] (https://github.com/s1p19-cts/blog/wiki/Resilient-Blog).
