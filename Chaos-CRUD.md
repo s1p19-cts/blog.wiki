@@ -1,6 +1,6 @@
 # Chaos CRUD
 
-Let's inject new flavors of chas like
+Let's inject new flavors of chaos like
 
 * Failure
 * Latency
