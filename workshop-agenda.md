@@ -1,6 +1,6 @@
 
 
-The following are the exercises to be completed as a part of this workshop.
+The following are the exercises, that we will follow thru, as a part of this workshop.
 
 # Step 1: Deploy blog application
 
@@ -14,7 +14,7 @@ Let's download sample JMeter script which can post http traffic to front-end ser
 
 # Step 3: Induce failure
 
-Let's induce simple failure by manually killing front-end service "West" instance. We should observe impact of backend service failure impacting front-end service. The JMeter load test will indicate errors returned by frontend service. 
+Let's induce simple failure by manually killing front-end service "West" instance. We should observe impact of backend service failure impacting front-end service. The JMeter load test will indicate errors returned by frontend service.
 
 # Step 4: Build resiliency
 
@@ -26,7 +26,7 @@ Let's repeat steps 2 & 3 and validate if our services are more resilient.
 
 # Step 6: Induce Chaos
 
-Let's induce more failure conditions like Latency, exceptions, etc. Let's add Chaos Monkey for SpringBoot to Backend service and induce Chaos through actuator end-point.
+Lets induce more failure conditions like Latency, exceptions, etc. Let's add Chaos Monkey for SpringBoot to Backend service and induce Chaos through actuator end-point.
 
 # Step 7: Validate resiliency
 

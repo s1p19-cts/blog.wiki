@@ -1,5 +1,3 @@
-# Chaos CRUD
-
 Let's inject new flavors of chaos like
 
 * Failure
@@ -29,16 +27,16 @@ Let's check if Chaos Monkey for SpringBoot is enabled
 
 ```$xslt
 curl localhost:8080/actuator/chaosmonkey/
-``` 
+```
 
-You should get a response with Chaos properties. 
+You should get a response with Chaos properties.
 
 Example:
 ```$xslt
 {"chaosMonkeyProperties":{"enabled":false},"assaultProperties":{"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":true,"exceptionsActive":false,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null,"frozen":false,"targetSource":{"target":{"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":true,"exceptionsActive":false,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null},"static":true,"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties"},"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties","proxiedInterfaces":[],"advisors":[{"order":2147483647,"advice":{},"pointcut":{"classFilter":{},"methodMatcher":{"runtime":false}},"perInstance":true}],"proxyTargetClass":true,"exposeProxy":false,"preFiltered":false},"watcherProperties":{"controller":false,"restController":false,"service":true,"repository":false,"component":false}}MACLTUS66490:blog.wiki
 ```
 
-Chaos Monkey for SpringBoot provides actuator end-points to update configurations. 
+Chaos Monkey for SpringBoot provides actuator end-points to update configurations.
 
 Please use a REST Client (Eg:Postman) or CURL command to send GET / POST requests.
 
@@ -50,7 +48,7 @@ curl -X POST localhost:8080/actuator/chaosmonkey/enable/
 
 Let's update Latency chaos properties
 
-Send HTTP GET request to below end-point 
+Send HTTP GET request to below end-point
 
 ```$xslt
 http://localhost:8080/actuator/chaosmonkey/assaults/
