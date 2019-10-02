@@ -113,6 +113,6 @@ The `resilient-blogreader` has the above Neflix Hystrix functionality implemente
     ```
 
 
-### Next steps
+### Next Steps
 
-* [Regression testing with JMeter](https://github.com/s1p19-cts/blog/wiki/JMeter).
+* [Add Resiliency To Blogreader](https://github.com/s1p19-cts/blog/wiki/Chaos-CRUD).

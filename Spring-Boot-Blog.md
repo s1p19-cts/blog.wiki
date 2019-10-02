@@ -122,6 +122,6 @@ The Blog Reader service makes REST calls to the CRUD Service and to retrieve blo
 
     ```
 
-### Next Steps
+### Next steps
 
-* [Add Resiliency To Blogreader](https://github.com/s1p19-cts/blog/wiki/Resilient-Blog).
+* [Regression testing with JMeter](https://github.com/s1p19-cts/blog/wiki/JMeter).

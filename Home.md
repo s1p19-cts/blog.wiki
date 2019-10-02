@@ -16,6 +16,7 @@ Please make sure, following pre-requisites are installed on your laptop / workst
 * Docker
 * Git cli [for Windows you can consider Git Bash]
 * Gradle
+* Httpie (https://httpie.org)
 * IntelliJ / Eclipse IDE
 * JDK 1.8+
 
