@@ -20,6 +20,12 @@ implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-d
 1. Edit the `src/main/java/com/cts/reader/blogreader/BlogreaderApplication.java`, and add the annotations as below.
 
    ```
+   import org.springframework.cloud.client.circuitbreaker.EnableCircuitBreaker;
+   import org.springframework.cloud.netflix.hystrix.dashboard.EnableHystrixDashboard;
+   ```
+
+
+   ```
    @SpringBootApplication
    @EnableCircuitBreaker
    @EnableHystrixDashboard
@@ -35,7 +41,10 @@ implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-d
    public String getGreeting(String username) {
       ...
    }
+   ```
 
+
+   ```
    @HystrixCommand(fallbackMethod = "getBlogsFromSecondary")
    public Iterable getBlogs() {
       return getBlogsFromEndpoint(configs.getPrimaryEndpoint());
@@ -69,6 +78,13 @@ implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-d
    private Map defaultNotFound() {
       return defaultNotFound("No server available to get blog(s)!");
    }
+
+   // return a default message
+	private Map defaultNotFound(String msg) {
+		Map<String, String> amap = new HashMap<String, String>();
+		amap.put("500", msg);
+		return amap;
+	}
 
    ```
 
