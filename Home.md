@@ -17,9 +17,9 @@ Please make sure, following pre-requisites are installed on your laptop / workst
 * Git cli [for Windows you can consider Git Bash]
 * Gradle
 * Httpie (https://httpie.org)
-* IntelliJ / Eclipse IDE
+* IntelliJ / Eclipse IDE / Visual Studio Code
 * JDK 1.8+
-
+* Rest Service Tester (Postman / Soap UI / Chrome Arch Rest Client)
 
 Here are the exercises, to be completed, as a part of this workshop.
 
