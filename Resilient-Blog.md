@@ -114,6 +114,7 @@ If you wish not to do the changes and you can skip forward to the `resilient-blo
 The `resilient-blogreader` has the above Neflix Hystrix functionality implemented.
 
 
+* Kill the `blogreader` running on port 8888.
 * Start a new terminal window and run resilient blogreader instance.
 
     ```
@@ -131,4 +132,4 @@ The `resilient-blogreader` has the above Neflix Hystrix functionality implemente
 
 ### Next Steps
 
-* [Add Resiliency To Blogreader](https://github.com/s1p19-cts/blog/wiki/Chaos-CRUD).
+* [Induce Chaos](https://github.com/s1p19-cts/blog/wiki/Chaos-CRUD).
