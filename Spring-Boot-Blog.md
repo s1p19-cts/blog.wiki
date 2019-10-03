@@ -11,6 +11,9 @@ This is a Spring Boot application, that uses JPA, and H2.
 * The application uses settings from 'cloud' profile, when running on Cloud Foundry.
 * The 'test' profile is used for testing only.
 
+### Architecture
+![](Architecture.png)
+
 ### Running Locally
 
 #### Build the project
