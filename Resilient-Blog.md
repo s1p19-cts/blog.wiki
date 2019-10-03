@@ -43,8 +43,6 @@ implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-d
       ...
    }
    ```
-
-
    ```
    @HystrixCommand(fallbackMethod = "getBlogsFromSecondary")
    public Iterable getBlogs() {
@@ -87,6 +85,10 @@ implementation 'org.springframework.cloud:spring-cloud-starter-netflix-hystrix-d
 		return amap;
 	}
 
+	private String defaultGreeting(String username) {
+		return "Hello User!";
+	}
+   
    ```
 
 After adding resiliency to the Blog Reader service, the service will makes REST calls to the CRUD Service instances based on their availability and retrieves blog entries. If all CRUD service instances are not responding, then the service will default to the fallback methods and return default message.
