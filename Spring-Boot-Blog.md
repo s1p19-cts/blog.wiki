@@ -110,7 +110,8 @@ For the blog,
 * All services instances, running locally, will share the same db instance.
 * The CRUD Service contains sql scripts for schema and test data, which will be auto-created (with first run).
 * To access H2, in the browser, open `H2 Console` by going to "http://localhost:8080/h2"
-
+   - Please change the JDBC Url as ...
+![](H2-Console.png)
 
 ## 3. Blog Reader
 
