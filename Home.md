@@ -8,18 +8,19 @@ We will create a simple blog. The blog has 2 services
 2. Blog Reader
     - Calls the Blog CRUD Service to retrieve blog entries.
 
+![](Architecture.png)
 ### Pre-requisites
 Please make sure, following pre-requisites are installed on your laptop / workstation.
 
-* Apache JMeter
-* CF CLI
-* Docker
-* Git cli [for Windows you can consider Git Bash]
-* Gradle
-* Httpie (https://httpie.org)
-* IntelliJ / Eclipse IDE / Visual Studio Code
 * JDK 1.8+
+* GIT Client [for Windows you can consider Git Bash]
+* IntelliJ / Eclipse IDE / Visual Studio Code
+* Apache JMeter
+* Gradle (optional)
 * Rest Service Tester (Postman / Soap UI / Chrome Arch Rest Client)
+* CF CLI (optional)
+* Docker (optional)
+* Httpie (optional | https://httpie.org)
 
 Here are the exercises, to be completed, as a part of this workshop.
 
