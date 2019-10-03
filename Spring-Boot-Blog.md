@@ -20,6 +20,8 @@ This is a Spring Boot application, that uses JPA, and H2.
    $ git clone https://github.com/s1p19-cts/blog.git
    $ cd blog/crud-service
    $ ./gradlew clean build
+      or
+   $ gradle clean build
 ```
 
 #### Run it
@@ -31,6 +33,8 @@ This is a Spring Boot application, that uses JPA, and H2.
     ```
     $ cd ~/<workspace>/blog/crud-service
     $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
+      or
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
     ```
 
 2. Run second instance in `west` region
@@ -40,6 +44,8 @@ This is a Spring Boot application, that uses JPA, and H2.
     ```
     $ cd ~/<workspace>/blog/crud-service
     $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west "     
+      or
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8090 -Dconfig.region=west "     
     ```
 
 #### Test the `central` instance
@@ -93,7 +99,7 @@ We will use [httpie](www.http.org) for testing. Please download and install on y
 
 ## 2. Check out the H2 database
 
-For the blog, 
+For the blog,
 
 * We use H2 database for persisting the blog entries.
 * We have 2 instances running in 2 regions - the `central` and `west`.
@@ -117,10 +123,17 @@ The Blog Reader service makes REST calls to the CRUD Service and to retrieve blo
     $ cd blog/blogreader
 
     $ ./gradlew clean build                # build the service
+      or
+    $ gradle clean build                # build the service
 
     $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
         -Dblog.primary.endpoint=http://localhost:8080 \
         -Dblog.secondary.endpoint=http://localhost:8090 "
+
+   or
+
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090 "
+
 
     ```
 
