@@ -14,7 +14,8 @@ Download Apache JMeter Binary from below link
 
 https://jmeter.apache.org/download_jmeter.cgi
 
-
+### Simulation
+![](Simulation.png)
 
 ## Import JMeter blog-test
 

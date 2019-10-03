@@ -3,7 +3,8 @@ In this step  we show how add resiliency and  implement high availability using 
 
 Open the `blogreader` project in your favorite IDE (IntelliJ, Visual Studio Code, Eclipse etc.)
 
-
+### Tolerance and Recovery
+![](Resiliency.png)
 
 ### Add Hystrix Dependency
 Edit the `build.gradle` file and add the following dependencies

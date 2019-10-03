@@ -4,6 +4,8 @@ Let's inject new flavors of chaos like
 * Latency
 * Exceptions
 
+### Failure injection
+![](Failure.png)
 
 ## Inject Chaos Monkey for SpringBoot into CRUD service
 
