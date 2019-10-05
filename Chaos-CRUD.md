@@ -20,15 +20,19 @@ compile group: 'de.codecentric', name: 'chaos-monkey-spring-boot', version: '2.1
 
 ```$xslt
 ./gradlew clean build
+or
+gradle clean build
 java -jar ./build/libs/blog-crud-service-0.0.1-SNAPSHOT.jar --spring.profiles.active=default,chaos-monkey -PjvmArgs="-Dserver.port=8080 -Dconfig.region=central"
 ```
 
 ## Let's inject chaos
 
-Let's check if Chaos Monkey for SpringBoot is enabled
+Let's check if Chaos Monkey for SpringBoot is enabled. Please use a REST Client (Eg:Postman) or CURL command to send GET / POST requests.
+
+Send a HTTP GET request to below end-point.
 
 ```$xslt
-curl localhost:8080/actuator/chaosmonkey/
+localhost:8080/actuator/chaosmonkey/
 ```
 
 You should get a response with Chaos properties.
@@ -39,8 +43,6 @@ Example:
 ```
 
 Chaos Monkey for SpringBoot provides actuator end-points to update configurations.
-
-Please use a REST Client (Eg:Postman) or CURL command to send GET / POST requests.
 
 Lets enable Chaos using the below command. Send HTTP POST request as follows
 
@@ -62,7 +64,7 @@ This should return current configurations as follows. Example:
 {"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":true,"exceptionsActive":false,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null,"frozen":false,"targetSource":{"target":{"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":true,"exceptionsActive":false,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null},"static":true,"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties"},"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties","proxiedInterfaces":[],"advisors":[{"order":2147483647,"advice":{},"pointcut":{"classFilter":{},"methodMatcher":{"runtime":false}},"perInstance":true}],"proxyTargetClass":true,"exposeProxy":false,"preFiltered":false}
 ```
 
-Please update configuration by sending HTTP POST request to same end point
+Please copy the response body, update configurations (Enable/Disable Latency OR Exception) by sending HTTP POST request to same end point
 
 ```$xslt
 {"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":false,"exceptionsActive":true,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null,"frozen":false,"targetSource":{"target":{"level":5,"latencyRangeStart":1000,"latencyRangeEnd":3000,"latencyActive":true,"exceptionsActive":false,"exception":{"type":null,"arguments":null},"killApplicationActive":false,"memoryActive":false,"memoryMillisecondsHoldFilledMemory":90000,"memoryMillisecondsWaitNextIncrease":1000,"memoryFillIncrementFraction":0.15,"memoryFillTargetFraction":0.25,"runtimeAssaultCronExpression":"OFF","watchedCustomServices":null},"static":true,"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties"},"targetClass":"de.codecentric.spring.boot.chaos.monkey.configuration.AssaultProperties","proxiedInterfaces":[],"advisors":[{"order":2147483647,"advice":{},"pointcut":{"classFilter":{},"methodMatcher":{"runtime":false}},"perInstance":true}],"proxyTargetClass":true,"exposeProxy":false,"preFiltered":false}

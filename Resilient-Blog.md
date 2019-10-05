@@ -102,10 +102,12 @@ After adding resiliency to the Blog Reader service, the service will makes REST 
     $ cd blog/blogreader
 
     $ ./gradlew clean build                # build the service
+    or
+    $ gradle clean build                # build the service
 
-    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
-        -Dblog.primary.endpoint=http://localhost:8080 \
-        -Dblog.secondary.endpoint=http://localhost:8090 "
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
+    or
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
 
     ```
 
@@ -125,10 +127,12 @@ The `resilient-blogreader` has the above Neflix Hystrix functionality implemente
     $ cd blog/resilient-blogreader
 
     $ ./gradlew clean build                # build the service
-
-    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
-        -Dblog.primary.endpoint=http://localhost:8080 \
-        -Dblog.secondary.endpoint=http://localhost:8090 "
+    or
+    $ gradle clean build                # build the service
+        
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
+    or
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
 
     ```
 
