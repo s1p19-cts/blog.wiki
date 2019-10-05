@@ -130,13 +130,11 @@ The Blog Reader service makes REST calls to the CRUD Service and to retrieve blo
       or
     $ gradle clean build                # build the service
 
-    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 \
-        -Dblog.primary.endpoint=http://localhost:8080 \
-        -Dblog.secondary.endpoint=http://localhost:8090 "
+    $ ./gradlew bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
 
    or
 
-    $ gradle bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090 "
+    $ gradle bootRun -PjvmArgs="-Dserver.port=8888 -Dblog.primary.endpoint=http://localhost:8080 -Dblog.secondary.endpoint=http://localhost:8090"
 
 
     ```
