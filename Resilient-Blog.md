@@ -136,6 +136,21 @@ The `resilient-blogreader` has the above Neflix Hystrix functionality implemente
 
     ```
 
+## Monitor using Hystrix Dashboard (Optional step)
+
+Please download Hystrix dashboard application from below link
+
+`https://github.com/s1p19-cts/blog/blob/master/blogreader/src/main/resources/hystrix-dashboard-0.0.1.BUILD-SNAPSHOT.jar`
+
+Reference: `https://github.com/spring-cloud-samples/hystrix-dashboard`
+
+Deploy hystrix dashboard with below command
+
+`java -jar hystrix-dashboard-0.0.1.BUILD-SNAPSHOT.jar`
+
+Access hystrix dashboard application at `localhost:7979`
+
+Monitor application peformance by adding hystrix stream. Please note that you need to complete next step to enable hystrux stream in blogreader application.
 
 ### Next Steps
 
