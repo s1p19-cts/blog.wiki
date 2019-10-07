@@ -144,13 +144,13 @@ Please download Hystrix dashboard application from below link
 
 Reference: `https://github.com/spring-cloud-samples/hystrix-dashboard`
 
-Deploy hystrix dashboard with below command
+Deploy Hystrix dashboard with below command
 
 `java -jar hystrix-dashboard-0.0.1.BUILD-SNAPSHOT.jar`
 
-Access hystrix dashboard application at `localhost:7979`
+Access Hystrix dashboard application at `localhost:7979`
 
-Monitor application peformance by adding hystrix stream. Please note that you need to complete next step to enable hystrux stream in blogreader application.
+Monitor application performance by adding Hystrix stream. Please note that you need to complete next step to enable Hystrix stream in blogreader application.
 
 ### Next Steps
 
